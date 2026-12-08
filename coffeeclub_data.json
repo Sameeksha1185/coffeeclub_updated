@@ -1,0 +1,2014 @@
+[
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$P2v4O4A7l11Pr6G76XJWa3$AZ1tPYyKgQFDdqVoi6c/O0+VQ9RmYHwcSONonhwIBXA=",
+    "last_login": "2026-12-08T07:15:38.362Z",
+    "is_superuser": false,
+    "username": "2648326",
+    "first_name": "Luke M",
+    "last_name": "",
+    "email": "luke11@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-08T07:15:36.490Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "cafe.category",
+  "pk": 1,
+  "fields": {
+    "name": "Artisan Hot Coffee",
+    "slug": "hot-coffee",
+    "description": "Freshly pulled and served piping hot.",
+    "order": 1
+  }
+},
+{
+  "model": "cafe.category",
+  "pk": 2,
+  "fields": {
+    "name": "Chilled Coffee",
+    "slug": "cold-coffee",
+    "description": "Chilled, creamy and made to refresh.",
+    "order": 2
+  }
+},
+{
+  "model": "cafe.category",
+  "pk": 3,
+  "fields": {
+    "name": "Handcrafted Milkshakes",
+    "slug": "milkshakes",
+    "description": "Thick, indulgent and perfect for sharing.",
+    "order": 3
+  }
+},
+{
+  "model": "cafe.category",
+  "pk": 4,
+  "fields": {
+    "name": "Sparkling Mocktails & Sodas",
+    "slug": "mocktails",
+    "description": "Bright, bubbly and refreshing.",
+    "order": 4
+  }
+},
+{
+  "model": "cafe.category",
+  "pk": 5,
+  "fields": {
+    "name": "Desi Coolers & Masala Sodas",
+    "slug": "khatta-meetha",
+    "description": "Desi flavours with a fizzy twist.",
+    "order": 5
+  }
+},
+{
+  "model": "cafe.category",
+  "pk": 6,
+  "fields": {
+    "name": "Fries & Small Plates",
+    "slug": "fries-snacks",
+    "description": "Crispy, shareable bites.",
+    "order": 6
+  }
+},
+{
+  "model": "cafe.category",
+  "pk": 7,
+  "fields": {
+    "name": "Grilled Sandwiches & Wraps",
+    "slug": "sandwiches-wraps",
+    "description": "Freshly grilled and generously filled.",
+    "order": 7
+  }
+},
+{
+  "model": "cafe.category",
+  "pk": 8,
+  "fields": {
+    "name": "Pizzas & Garlic Breads",
+    "slug": "pizza-garlic-bread",
+    "description": "Hot from the oven.",
+    "order": 8
+  }
+},
+{
+  "model": "cafe.category",
+  "pk": 9,
+  "fields": {
+    "name": "Gourmet Burgers",
+    "slug": "burgers",
+    "description": "Stacked high, served fresh.",
+    "order": 9
+  }
+},
+{
+  "model": "cafe.category",
+  "pk": 10,
+  "fields": {
+    "name": "Desserts & Waffles",
+    "slug": "desserts",
+    "description": "Because there's always room for dessert.",
+    "order": 10
+  }
+},
+{
+  "model": "cafe.category",
+  "pk": 11,
+  "fields": {
+    "name": "Teas & Iced Teas",
+    "slug": "tea-refreshments",
+    "description": "Comforting cups and cool iced teas.",
+    "order": 11
+  }
+},
+{
+  "model": "cafe.category",
+  "pk": 12,
+  "fields": {
+    "name": "Coffee Club Signatures",
+    "slug": "signature-specials",
+    "description": "Created by us. Loved by you.",
+    "order": 12
+  }
+},
+{
+  "model": "cafe.category",
+  "pk": 13,
+  "fields": {
+    "name": "Hangout Combos",
+    "slug": "hangout-combos",
+    "description": "Made for sharing. Priced for hanging out.",
+    "order": 13
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 1,
+  "fields": {
+    "category": 1,
+    "name": "Classic Espresso",
+    "slug": "classic-espresso",
+    "description": "A bold, concentrated shot with a rich golden crema.",
+    "price": "79.00",
+    "image": "products/classic-espresso.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:13.083Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 2,
+  "fields": {
+    "category": 1,
+    "name": "Café Americano",
+    "slug": "cafe-americano",
+    "description": "Smooth espresso lengthened with hot water.",
+    "price": "99.00",
+    "image": "products/0e52308b27b6b9ea83aa371c0b01a5a8.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:13.744Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 3,
+  "fields": {
+    "category": 1,
+    "name": "Classic Cappuccino",
+    "slug": "classic-cappuccino",
+    "description": "Equal parts espresso, steamed milk and velvety foam.",
+    "price": "119.00",
+    "image": "products/classic-cappuccino.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": true,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:14.113Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 4,
+  "fields": {
+    "category": 1,
+    "name": "Café Latte",
+    "slug": "cafe-latte",
+    "description": "Silky steamed milk poured over a double espresso.",
+    "price": "129.00",
+    "image": "products/cafe-latte.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:14.394Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 5,
+  "fields": {
+    "category": 1,
+    "name": "Café Mocha",
+    "slug": "cafe-mocha",
+    "description": "Espresso, chocolate and steamed milk in perfect balance.",
+    "price": "149.00",
+    "image": "products/cafe-mocha.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": true,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:14.789Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 6,
+  "fields": {
+    "category": 1,
+    "name": "Roasted Hazelnut Latte",
+    "slug": "roasted-hazelnut-latte",
+    "description": "A creamy latte lifted with roasted hazelnut syrup.",
+    "price": "159.00",
+    "image": "products/roasted-hazelnut-latte.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": true,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:15.247Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 7,
+  "fields": {
+    "category": 1,
+    "name": "Caramel Macchiato",
+    "slug": "caramel-macchiato",
+    "description": "Vanilla milk, espresso and a buttery caramel drizzle.",
+    "price": "159.00",
+    "image": "products/caramel-macchiato.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:15.800Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 8,
+  "fields": {
+    "category": 1,
+    "name": "Signature Hot Chocolate",
+    "slug": "signature-hot-chocolate",
+    "description": "Thick, comforting cocoa topped with whipped cream.",
+    "price": "139.00",
+    "image": "products/signature-hot-chocolate.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:16.193Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 9,
+  "fields": {
+    "category": 2,
+    "name": "Classic Iced Coffee",
+    "slug": "classic-iced-coffee",
+    "description": "Our everyday blended cold coffee, smooth and creamy.",
+    "price": "119.00",
+    "image": "products/classic-iced-coffee.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": true,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:16.815Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 10,
+  "fields": {
+    "category": 2,
+    "name": "Iced Americano",
+    "slug": "iced-americano",
+    "description": "Espresso over ice for a crisp, clean sip.",
+    "price": "109.00",
+    "image": "products/iced-americano.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:17.151Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 11,
+  "fields": {
+    "category": 2,
+    "name": "Vanilla Bean Iced Latte",
+    "slug": "vanilla-bean-iced-latte",
+    "description": "Cold milk, espresso and a hint of vanilla.",
+    "price": "139.00",
+    "image": "products/vanilla-bean-iced-latte.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:17.555Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 12,
+  "fields": {
+    "category": 2,
+    "name": "Caramel Coffee Frappé",
+    "slug": "caramel-coffee-frappe",
+    "description": "Blended coffee with caramel and a whipped finish.",
+    "price": "159.00",
+    "image": "products/caramel-coffee-frappe.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:17.937Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 13,
+  "fields": {
+    "category": 2,
+    "name": "Mocha Coffee Frappé",
+    "slug": "mocha-coffee-frappe",
+    "description": "Coffee and chocolate blended into a frosty treat.",
+    "price": "159.00",
+    "image": "products/mocha-coffee-frappe.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:18.352Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 14,
+  "fields": {
+    "category": 2,
+    "name": "Oreo Cookie Cold Coffee",
+    "slug": "oreo-cookie-cold-coffee",
+    "description": "Cold coffee blended with crushed Oreo cookies.",
+    "price": "169.00",
+    "image": "products/oreo-cookie-cold-coffee.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": true,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:18.866Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 15,
+  "fields": {
+    "category": 2,
+    "name": "Fudge Brownie Cold Coffee",
+    "slug": "fudge-brownie-cold-coffee",
+    "description": "Cold coffee with fudgy brownie pieces and chocolate sauce.",
+    "price": "189.00",
+    "image": "products/fudge-brownie-cold-coffee.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:19.302Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 16,
+  "fields": {
+    "category": 2,
+    "name": "Spanish Iced Latte",
+    "slug": "spanish-iced-latte",
+    "description": "Sweetened condensed milk meets espresso over ice.",
+    "price": "179.00",
+    "image": "products/spanish-iced-latte.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": true,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:19.860Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 17,
+  "fields": {
+    "category": 3,
+    "name": "Classic Chocolate Milkshake",
+    "slug": "classic-chocolate-milkshake",
+    "description": "Classic chocolate ice cream shake, thick and cold.",
+    "price": "139.00",
+    "image": "products/classic-chocolate-milkshake.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:20.339Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 18,
+  "fields": {
+    "category": 3,
+    "name": "Strawberry Cream Milkshake",
+    "slug": "strawberry-cream-milkshake",
+    "description": "Fresh strawberry flavour blended with creamy ice cream.",
+    "price": "139.00",
+    "image": "products/strawberry-cream-milkshake.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:20.854Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 19,
+  "fields": {
+    "category": 3,
+    "name": "Vanilla Bean Milkshake",
+    "slug": "vanilla-bean-milkshake",
+    "description": "A smooth, timeless vanilla milkshake.",
+    "price": "129.00",
+    "image": "products/vanilla-bean-milkshake.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:21.295Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 20,
+  "fields": {
+    "category": 3,
+    "name": "Oreo Overload Milkshake",
+    "slug": "oreo-overload-milkshake",
+    "description": "Packed with Oreo crumbs and topped with cream.",
+    "price": "169.00",
+    "image": "products/oreo-overload-milkshake.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": true,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:21.755Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 21,
+  "fields": {
+    "category": 3,
+    "name": "KitKat Crunch Milkshake",
+    "slug": "kitkat-crunch-milkshake",
+    "description": "Chocolate shake loaded with crunchy KitKat pieces.",
+    "price": "169.00",
+    "image": "products/kitkat-crunch-milkshake.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:22.291Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 22,
+  "fields": {
+    "category": 3,
+    "name": "Fudge Brownie Blast Milkshake",
+    "slug": "fudge-brownie-blast-milkshake",
+    "description": "Brownie chunks blended into rich chocolate ice cream.",
+    "price": "189.00",
+    "image": "products/fudge-brownie-blast-milkshake.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:22.873Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 23,
+  "fields": {
+    "category": 3,
+    "name": "Nutella Hazelnut Milkshake",
+    "slug": "nutella-hazelnut-milkshake",
+    "description": "Creamy hazelnut-chocolate spread in a thick shake.",
+    "price": "199.00",
+    "image": "products/nutella-hazelnut-milkshake.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": true,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:23.376Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 24,
+  "fields": {
+    "category": 3,
+    "name": "Biscoff Caramel Milkshake",
+    "slug": "biscoff-caramel-milkshake",
+    "description": "Caramelised Biscoff cookie flavour with a crumble top.",
+    "price": "199.00",
+    "image": "products/biscoff-caramel-milkshake.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": true,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:23.813Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 25,
+  "fields": {
+    "category": 4,
+    "name": "Fresh Lime Soda",
+    "slug": "fresh-lime-soda",
+    "description": "Fresh lime and sparkling soda, sweet or salted.",
+    "price": "89.00",
+    "image": "products/fresh-lime-soda.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:24.390Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 26,
+  "fields": {
+    "category": 4,
+    "name": "Blue Lagoon Mocktail",
+    "slug": "blue-lagoon-mocktail",
+    "description": "Blue curaçao-style syrup, lemon and soda over ice.",
+    "price": "119.00",
+    "image": "products/blue-lagoon-mocktail.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": true,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:24.739Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 27,
+  "fields": {
+    "category": 4,
+    "name": "Green Apple Sparkler",
+    "slug": "green-apple-sparkler",
+    "description": "Tart green apple with a sparkling finish.",
+    "price": "119.00",
+    "image": "products/green-apple-sparkler.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:25.131Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 28,
+  "fields": {
+    "category": 4,
+    "name": "Strawberry Fizz Soda",
+    "slug": "strawberry-fizz-soda",
+    "description": "Sweet strawberry bubbles over crushed ice.",
+    "price": "129.00",
+    "image": "products/strawberry-fizz-soda.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:25.567Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 29,
+  "fields": {
+    "category": 4,
+    "name": "Watermelon Mint Cooler",
+    "slug": "watermelon-mint-cooler",
+    "description": "Juicy watermelon and cool mint with soda.",
+    "price": "119.00",
+    "image": "products/watermelon-mint-cooler.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:25.970Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 30,
+  "fields": {
+    "category": 4,
+    "name": "Peach Sparkler",
+    "slug": "peach-sparkler",
+    "description": "Soft peach flavour with a sparkling lift.",
+    "price": "129.00",
+    "image": "products/peach-sparkler.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:26.363Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 31,
+  "fields": {
+    "category": 4,
+    "name": "Passion Fruit Cooler",
+    "slug": "passion-fruit-cooler",
+    "description": "Tropical passion fruit, tangy and refreshing.",
+    "price": "139.00",
+    "image": "products/passion-fruit-cooler.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:26.857Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 32,
+  "fields": {
+    "category": 4,
+    "name": "Rainbow Fruit Sparkler",
+    "slug": "rainbow-fruit-sparkler",
+    "description": "A colourful layered mix of fruity flavours and soda.",
+    "price": "149.00",
+    "image": "products/rainbow-fruit-sparkler.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:27.305Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 33,
+  "fields": {
+    "category": 5,
+    "name": "Kala Khatta Soda",
+    "slug": "kala-khatta-soda",
+    "description": "Tangy-sweet jamun-style kala khatta with soda.",
+    "price": "99.00",
+    "image": "products/kala-khatta-soda.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": true,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:27.883Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 34,
+  "fields": {
+    "category": 5,
+    "name": "Tamarind Masala Cooler",
+    "slug": "tamarind-masala-cooler",
+    "description": "Tamarind, chaat masala and ice for a zingy cooler.",
+    "price": "109.00",
+    "image": "products/tamarind-masala-cooler.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:28.176Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 35,
+  "fields": {
+    "category": 5,
+    "name": "Raw Mango Aam Panna",
+    "slug": "raw-mango-aam-panna",
+    "description": "Raw mango cooler with roasted cumin and mint.",
+    "price": "99.00",
+    "image": "products/raw-mango-aam-panna.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:28.557Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 36,
+  "fields": {
+    "category": 5,
+    "name": "Jaljeera Sparkling Soda",
+    "slug": "jaljeera-sparkling-soda",
+    "description": "Classic jaljeera spices with a sparkling kick.",
+    "price": "99.00",
+    "image": "products/jaljeera-sparkling-soda.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:28.805Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 37,
+  "fields": {
+    "category": 5,
+    "name": "Nimbu Pudina Shikanji",
+    "slug": "nimbu-pudina-shikanji",
+    "description": "Lemon, mint and masala, the Indian summer favourite.",
+    "price": "99.00",
+    "image": "products/nimbu-pudina-shikanji.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:29.119Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 38,
+  "fields": {
+    "category": 5,
+    "name": "Guava Chilli Cooler",
+    "slug": "guava-chilli-cooler",
+    "description": "Sweet guava with a gentle chilli-masala heat.",
+    "price": "129.00",
+    "image": "products/guava-chilli-cooler.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:29.524Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 39,
+  "fields": {
+    "category": 5,
+    "name": "Masala Orange Soda",
+    "slug": "masala-orange-soda",
+    "description": "Orange soda with a pinch of spicy masala.",
+    "price": "119.00",
+    "image": "products/masala-orange-soda.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:29.915Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 40,
+  "fields": {
+    "category": 5,
+    "name": "Kokum Sweet & Sour Cooler",
+    "slug": "kokum-sweet-sour-cooler",
+    "description": "Cooling kokum with a balanced sweet-sour taste.",
+    "price": "119.00",
+    "image": "products/kokum-sweet-sour-cooler.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:30.163Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 41,
+  "fields": {
+    "category": 6,
+    "name": "Classic Sea Salt Fries",
+    "slug": "classic-sea-salt-fries",
+    "description": "Golden, crisp and lightly salted.",
+    "price": "99.00",
+    "image": "products/classic-sea-salt-fries.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:30.608Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 42,
+  "fields": {
+    "category": 6,
+    "name": "Peri Peri Fries",
+    "slug": "peri-peri-fries",
+    "description": "Tossed in fiery peri peri seasoning.",
+    "price": "119.00",
+    "image": "products/peri-peri-fries.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": true,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:30.977Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 43,
+  "fields": {
+    "category": 6,
+    "name": "Loaded Cheese Fries",
+    "slug": "loaded-cheese-fries",
+    "description": "Fries smothered in melted cheese sauce and toppings.",
+    "price": "159.00",
+    "image": "products/loaded-cheese-fries.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": true,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:31.358Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 44,
+  "fields": {
+    "category": 6,
+    "name": "Loaded Mexican Nachos",
+    "slug": "loaded-mexican-nachos",
+    "description": "Crunchy nachos with salsa, cheese and jalapeños.",
+    "price": "149.00",
+    "image": "products/loaded-mexican-nachos.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:31.887Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 45,
+  "fields": {
+    "category": 6,
+    "name": "Jalapeño Cheese Poppers",
+    "slug": "jalapeno-cheese-poppers",
+    "description": "Crispy bites with a molten cheese and jalapeño centre.",
+    "price": "159.00",
+    "image": "products/jalapeno-cheese-poppers.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:32.359Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 46,
+  "fields": {
+    "category": 6,
+    "name": "Crispy Onion Rings",
+    "slug": "crispy-onion-rings",
+    "description": "Crunchy battered onion rings with dip.",
+    "price": "129.00",
+    "image": "products/crispy-onion-rings.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:32.849Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 47,
+  "fields": {
+    "category": 6,
+    "name": "Chilli Garlic Potato Bites",
+    "slug": "chilli-garlic-potato-bites",
+    "description": "Crisp potato bites tossed in chilli garlic seasoning.",
+    "price": "139.00",
+    "image": "products/chilli-garlic-potato-bites.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:33.307Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 48,
+  "fields": {
+    "category": 6,
+    "name": "Tandoori Paneer Nuggets",
+    "slug": "tandoori-paneer-nuggets",
+    "description": "Paneer nuggets with a smoky tandoori coating.",
+    "price": "169.00",
+    "image": "products/tandoori-paneer-nuggets.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:33.721Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 49,
+  "fields": {
+    "category": 7,
+    "name": "Garden Veg Grilled Sandwich",
+    "slug": "garden-veg-grilled-sandwich",
+    "description": "Fresh vegetables and cheese, grilled until golden.",
+    "price": "119.00",
+    "image": "products/garden-veg-grilled-sandwich.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:34.289Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 50,
+  "fields": {
+    "category": 7,
+    "name": "Bombay Masala Sandwich",
+    "slug": "bombay-masala-sandwich",
+    "description": "Street-style sandwich with spicy chutney and veggies.",
+    "price": "129.00",
+    "image": "products/bombay-masala-sandwich.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:34.926Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 51,
+  "fields": {
+    "category": 7,
+    "name": "Cheese & Corn Sandwich",
+    "slug": "cheese-corn-sandwich",
+    "description": "Sweet corn and melted cheese between toasted bread.",
+    "price": "149.00",
+    "image": "products/cheese-corn-sandwich.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:35.285Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 52,
+  "fields": {
+    "category": 7,
+    "name": "Paneer Tikka Sandwich",
+    "slug": "paneer-tikka-sandwich",
+    "description": "Marinated paneer tikka with onions and mint chutney.",
+    "price": "169.00",
+    "image": "products/paneer-tikka-sandwich.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": true,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:35.543Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 53,
+  "fields": {
+    "category": 7,
+    "name": "Classic Veg Club Sandwich",
+    "slug": "classic-veg-club-sandwich",
+    "description": "Triple-layered sandwich with veggies, cheese and sauce.",
+    "price": "179.00",
+    "image": "products/classic-veg-club-sandwich.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:35.858Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 54,
+  "fields": {
+    "category": 7,
+    "name": "Spicy Paneer Wrap",
+    "slug": "spicy-paneer-wrap",
+    "description": "Spiced paneer, crunchy veg and sauce in a soft wrap.",
+    "price": "169.00",
+    "image": "products/spicy-paneer-wrap.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:36.150Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 55,
+  "fields": {
+    "category": 7,
+    "name": "Mexican Veg Wrap",
+    "slug": "mexican-veg-wrap",
+    "description": "Beans, veggies and salsa wrapped with cheese.",
+    "price": "159.00",
+    "image": "products/mexican-veg-wrap.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:36.397Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 56,
+  "fields": {
+    "category": 7,
+    "name": "Cheese Chilli Toast",
+    "slug": "cheese-chilli-toast",
+    "description": "Crisp toast topped with cheese and green chilli.",
+    "price": "129.00",
+    "image": "products/cheese-chilli-toast.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:36.646Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 57,
+  "fields": {
+    "category": 8,
+    "name": "Classic Margherita Pizza",
+    "slug": "classic-margherita-pizza",
+    "description": "Tomato sauce, mozzarella and basil on a thin base.",
+    "price": "159.00",
+    "image": "products/classic-margherita-pizza.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": true,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:36.958Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 58,
+  "fields": {
+    "category": 8,
+    "name": "Farmhouse Pizza",
+    "slug": "farmhouse-pizza",
+    "description": "Loaded with capsicum, onion, mushroom and corn.",
+    "price": "189.00",
+    "image": "products/farmhouse-pizza.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:37.374Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 59,
+  "fields": {
+    "category": 8,
+    "name": "Peri Peri Veg Pizza",
+    "slug": "peri-peri-veg-pizza",
+    "description": "Veggies and mozzarella with a peri peri kick.",
+    "price": "189.00",
+    "image": "products/peri-peri-veg-pizza.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:37.833Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 60,
+  "fields": {
+    "category": 8,
+    "name": "Paneer Tikka Pizza",
+    "slug": "paneer-tikka-pizza",
+    "description": "Tandoori paneer, onions and capsicum with cheese.",
+    "price": "219.00",
+    "image": "products/paneer-tikka-pizza.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": true,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:38.466Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 61,
+  "fields": {
+    "category": 8,
+    "name": "Mexican Fiesta Pizza",
+    "slug": "mexican-fiesta-pizza",
+    "description": "Jalapeños, beans, corn and spicy Mexican seasoning.",
+    "price": "199.00",
+    "image": "products/mexican-fiesta-pizza.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:39.474Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 62,
+  "fields": {
+    "category": 8,
+    "name": "Classic Garlic Bread",
+    "slug": "classic-garlic-bread",
+    "description": "Buttery garlic bread, toasted until crisp.",
+    "price": "109.00",
+    "image": "products/classic-garlic-bread.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:40.031Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 63,
+  "fields": {
+    "category": 8,
+    "name": "Cheese Garlic Bread",
+    "slug": "cheese-garlic-bread",
+    "description": "Garlic bread topped with bubbling mozzarella.",
+    "price": "129.00",
+    "image": "products/cheese-garlic-bread.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:40.514Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 64,
+  "fields": {
+    "category": 8,
+    "name": "Chilli Cheese Garlic Bread",
+    "slug": "chilli-cheese-garlic-bread",
+    "description": "Cheesy garlic bread with green chilli and herbs.",
+    "price": "149.00",
+    "image": "products/chilli-cheese-garlic-bread.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:40.949Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 65,
+  "fields": {
+    "category": 9,
+    "name": "Classic Veg Burger",
+    "slug": "classic-veg-burger",
+    "description": "Crisp veg patty, lettuce, tomato and house sauce.",
+    "price": "129.00",
+    "image": "products/classic-veg-burger.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:41.537Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 66,
+  "fields": {
+    "category": 9,
+    "name": "Crispy Aloo Tikki Burger",
+    "slug": "crispy-aloo-tikki-burger",
+    "description": "Spiced potato tikki with chutney and onions.",
+    "price": "139.00",
+    "image": "products/crispy-aloo-tikki-burger.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": true,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:41.886Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 67,
+  "fields": {
+    "category": 9,
+    "name": "Cheese Burst Burger",
+    "slug": "cheese-burst-burger",
+    "description": "Crunchy patty with a molten cheese centre.",
+    "price": "159.00",
+    "image": "products/cheese-burst-burger.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:42.223Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 68,
+  "fields": {
+    "category": 9,
+    "name": "Peri Peri Crunch Burger",
+    "slug": "peri-peri-crunch-burger",
+    "description": "Crispy patty tossed in peri peri sauce.",
+    "price": "169.00",
+    "image": "products/peri-peri-crunch-burger.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:42.482Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 69,
+  "fields": {
+    "category": 9,
+    "name": "Mexican Salsa Burger",
+    "slug": "mexican-salsa-burger",
+    "description": "Bean patty with fresh salsa and jalapeños.",
+    "price": "169.00",
+    "image": "products/mexican-salsa-burger.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:42.740Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 70,
+  "fields": {
+    "category": 9,
+    "name": "Tandoori Paneer Burger",
+    "slug": "tandoori-paneer-burger",
+    "description": "Smoky tandoori paneer with mint mayo.",
+    "price": "189.00",
+    "image": "products/tandoori-paneer-burger.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:43.048Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 71,
+  "fields": {
+    "category": 9,
+    "name": "Double Cheese Burger",
+    "slug": "double-cheese-burger",
+    "description": "Two cheese slices over a crisp veg patty.",
+    "price": "199.00",
+    "image": "products/double-cheese-burger.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:43.429Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 72,
+  "fields": {
+    "category": 9,
+    "name": "Loaded Club Burger",
+    "slug": "loaded-club-burger",
+    "description": "Our biggest burger with double patty, cheese and sauces.",
+    "price": "219.00",
+    "image": "products/loaded-club-burger.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": true,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:44.040Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 73,
+  "fields": {
+    "category": 10,
+    "name": "Fudge Chocolate Brownie",
+    "slug": "fudge-chocolate-brownie",
+    "description": "Rich, fudgy chocolate brownie.",
+    "price": "99.00",
+    "image": "products/fudge-chocolate-brownie.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:45.252Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 74,
+  "fields": {
+    "category": 10,
+    "name": "Brownie à la Mode",
+    "slug": "brownie-a-la-mode",
+    "description": "Warm brownie topped with a scoop of vanilla ice cream.",
+    "price": "149.00",
+    "image": "products/brownie-a-la-mode.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:45.732Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 75,
+  "fields": {
+    "category": 10,
+    "name": "Chocolate Drizzle Waffle",
+    "slug": "chocolate-drizzle-waffle",
+    "description": "Crisp waffle drizzled with chocolate sauce.",
+    "price": "139.00",
+    "image": "products/chocolate-drizzle-waffle.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:46.024Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 76,
+  "fields": {
+    "category": 10,
+    "name": "Nutella Hazelnut Waffle",
+    "slug": "nutella-hazelnut-waffle",
+    "description": "Warm waffle generously spread with Nutella.",
+    "price": "179.00",
+    "image": "products/nutella-hazelnut-waffle.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": true,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:46.399Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 77,
+  "fields": {
+    "category": 10,
+    "name": "Oreo Crumble Waffle",
+    "slug": "oreo-crumble-waffle",
+    "description": "Waffle topped with Oreo crumble and chocolate sauce.",
+    "price": "169.00",
+    "image": "products/oreo-crumble-waffle.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:46.716Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 78,
+  "fields": {
+    "category": 10,
+    "name": "Mini Pancake Bites",
+    "slug": "mini-pancake-bites",
+    "description": "Fluffy mini pancakes with maple syrup and chocolate.",
+    "price": "149.00",
+    "image": "products/mini-pancake-bites.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:46.988Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 79,
+  "fields": {
+    "category": 10,
+    "name": "Molten Chocolate Lava Cake",
+    "slug": "molten-chocolate-lava-cake",
+    "description": "A warm cake with a gooey molten chocolate centre.",
+    "price": "129.00",
+    "image": "products/molten-chocolate-lava-cake.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:47.301Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 80,
+  "fields": {
+    "category": 10,
+    "name": "Sizzling Brownie",
+    "slug": "sizzling-brownie",
+    "description": "Brownie and ice cream served sizzling with hot chocolate sauce.",
+    "price": "189.00",
+    "image": "products/sizzling-brownie.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": true,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:47.738Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 81,
+  "fields": {
+    "category": 11,
+    "name": "Masala Chai",
+    "slug": "masala-chai",
+    "description": "Strong Indian tea simmered with warming spices.",
+    "price": "49.00",
+    "image": "products/masala-chai.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": true,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:48.415Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 82,
+  "fields": {
+    "category": 11,
+    "name": "Fresh Ginger Tea",
+    "slug": "fresh-ginger-tea",
+    "description": "Fresh ginger tea, soothing and aromatic.",
+    "price": "49.00",
+    "image": "products/fresh-ginger-tea.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:48.852Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 83,
+  "fields": {
+    "category": 11,
+    "name": "Green Tea",
+    "slug": "green-tea",
+    "description": "Light, clean and antioxidant-rich.",
+    "price": "69.00",
+    "image": "products/green-tea.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:49.411Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 84,
+  "fields": {
+    "category": 11,
+    "name": "Lemon Iced Tea",
+    "slug": "lemon-iced-tea",
+    "description": "Classic iced tea with a fresh lemon twist.",
+    "price": "99.00",
+    "image": "products/lemon-iced-tea.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:49.983Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 85,
+  "fields": {
+    "category": 11,
+    "name": "Peach Iced Tea",
+    "slug": "peach-iced-tea",
+    "description": "Chilled tea with sweet peach flavour.",
+    "price": "119.00",
+    "image": "products/peach-iced-tea.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:50.397Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 86,
+  "fields": {
+    "category": 11,
+    "name": "Strawberry Iced Tea",
+    "slug": "strawberry-iced-tea",
+    "description": "Fruity strawberry iced tea over ice.",
+    "price": "119.00",
+    "image": "products/strawberry-iced-tea.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:50.822Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 87,
+  "fields": {
+    "category": 11,
+    "name": "Mint Iced Tea",
+    "slug": "mint-iced-tea",
+    "description": "Cooling mint infused in chilled tea.",
+    "price": "109.00",
+    "image": "products/mint-iced-tea.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:51.294Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 88,
+  "fields": {
+    "category": 11,
+    "name": "Honey Lemon Tea",
+    "slug": "honey-lemon-tea",
+    "description": "Warm tea with honey and a squeeze of lemon.",
+    "price": "79.00",
+    "image": "products/honey-lemon-tea.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:51.708Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 89,
+  "fields": {
+    "category": 12,
+    "name": "Club Signature Cold Coffee",
+    "slug": "club-signature-cold-coffee",
+    "description": "Our house blend cold coffee with cream and a chocolate finish.",
+    "price": "179.00",
+    "image": "products/club-signature-cold-coffee.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": true,
+    "is_chefs_pick": true,
+    "is_todays_special": true,
+    "created_at": "2026-12-08T07:12:52.452Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 90,
+  "fields": {
+    "category": 12,
+    "name": "Midnight Chocolate Milkshake",
+    "slug": "midnight-chocolate-milkshake",
+    "description": "Dark chocolate shake, deep and decadent.",
+    "price": "199.00",
+    "image": "products/midnight-chocolate-milkshake.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": true,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:52.855Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 91,
+  "fields": {
+    "category": 12,
+    "name": "Spicy Guava Explosion",
+    "slug": "spicy-guava-explosion",
+    "description": "Guava, chilli and masala in a bold, fizzy cooler.",
+    "price": "149.00",
+    "image": "products/spicy-guava-explosion.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": true,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:53.246Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 92,
+  "fields": {
+    "category": 12,
+    "name": "Chatpata Imli Fizz",
+    "slug": "chatpata-imli-fizz",
+    "description": "Tangy tamarind and spice with a fizzy lift.",
+    "price": "129.00",
+    "image": "products/chatpata-imli-fizz.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": true,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:53.782Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 93,
+  "fields": {
+    "category": 12,
+    "name": "Biscoff Dream Frappe",
+    "slug": "biscoff-dream-frappe",
+    "description": "Biscoff cookie frappe with caramel and crumble.",
+    "price": "199.00",
+    "image": "products/biscoff-dream-frappe.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": true,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:54.299Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 94,
+  "fields": {
+    "category": 12,
+    "name": "Firecracker Peri Peri Fries",
+    "slug": "firecracker-peri-peri-fries",
+    "description": "Extra-spicy fries with our signature firecracker seasoning.",
+    "price": "169.00",
+    "image": "products/firecracker-peri-peri-fries.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:54.747Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 95,
+  "fields": {
+    "category": 12,
+    "name": "Brownie Sundae Bowl",
+    "slug": "brownie-sundae-bowl",
+    "description": "Brownie, ice cream, nuts and sauces in one bowl.",
+    "price": "179.00",
+    "image": "products/brownie-sundae-bowl.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:55.196Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 96,
+  "fields": {
+    "category": 12,
+    "name": "Rainbow Layered Sparkler",
+    "slug": "rainbow-layered-sparkler",
+    "description": "A colourful layered mix of fruity flavours and soda.",
+    "price": "149.00",
+    "image": "products/rainbow-layered-sparkler.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:55.666Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 97,
+  "fields": {
+    "category": 13,
+    "name": "Study Break",
+    "slug": "study-break",
+    "description": "Cold Coffee + Fries",
+    "price": "189.00",
+    "image": "products/study-break.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": true,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:56.364Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 98,
+  "fields": {
+    "category": 13,
+    "name": "Sweet Tooth",
+    "slug": "sweet-tooth",
+    "description": "Brownie + Chocolate Shake",
+    "price": "259.00",
+    "image": "products/sweet-tooth.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:56.824Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 99,
+  "fields": {
+    "category": 13,
+    "name": "Bestie Combo",
+    "slug": "bestie-combo",
+    "description": "2 Cold Coffees + Loaded Fries",
+    "price": "399.00",
+    "image": "products/bestie-combo.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": true,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:57.260Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 100,
+  "fields": {
+    "category": 13,
+    "name": "Chilling Duo",
+    "slug": "chilling-duo",
+    "description": "2 Burgers + 2 Lime Sodas",
+    "price": "399.00",
+    "image": "products/chilling-duo.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:57.597Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 101,
+  "fields": {
+    "category": 13,
+    "name": "Movie Mood",
+    "slug": "movie-mood",
+    "description": "Nachos + 2 Fizzy Drinks",
+    "price": "299.00",
+    "image": "products/movie-mood.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:57.901Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 102,
+  "fields": {
+    "category": 13,
+    "name": "Coffee Date",
+    "slug": "coffee-date",
+    "description": "2 Signature Coffees + Waffle",
+    "price": "399.00",
+    "image": "products/coffee-date.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": false,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:58.270Z"
+  }
+},
+{
+  "model": "cafe.product",
+  "pk": 103,
+  "fields": {
+    "category": 13,
+    "name": "Club Party Box",
+    "slug": "club-party-box",
+    "description": "2 Burgers + Fries + 2 Drinks + Nachos",
+    "price": "599.00",
+    "image": "products/club-party-box.jpg",
+    "is_available": true,
+    "is_vegetarian": true,
+    "is_bestseller": false,
+    "is_chefs_pick": true,
+    "is_todays_special": false,
+    "created_at": "2026-12-08T07:12:58.617Z"
+  }
+},
+{
+  "model": "cafe.profile",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "2648326"
+    ],
+    "phone": "",
+    "image": ""
+  }
+}
+]
