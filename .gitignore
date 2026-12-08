@@ -5,5 +5,5 @@ venv/
 .env
 db.sqlite3
 staticfiles/
-media/
+/media/
 .DS_Store
