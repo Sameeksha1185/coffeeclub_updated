@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}About Us - Coffee Club{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><h1>About Coffee Club</h1><p>Good Food. Great Mood. Endless Hangouts.</p></div></section>
+<section class="section"><div class="container split">
+  <div data-reveal><span class="eyebrow">Our Story</span><h2>Where good food meets good conversation.</h2>
+    <p>Coffee Club was created as a welcoming place where good food, refreshing drinks and meaningful conversations come together.</p></div>
+  <img data-reveal src="{% static 'img/about-1.jpg' %}" alt="Coffee Club illustration" loading="lazy">
+</div></section>
+<section class="section alt"><div class="container split">
+  <img data-reveal src="{% static 'img/about-2.jpg' %}" alt="Coffee Club dessert illustration" loading="lazy">
+  <div data-reveal><span class="eyebrow">Our Philosophy</span><h2>More than a place to eat.</h2>
+    <p>We believe a café should be more than a place to eat. It should be a place to relax, connect and create memories.</p></div>
+</div></section>
+<section class="section"><div class="container">
+  <div class="section-head"><span class="eyebrow">Our Experience</span><h2>What you can expect</h2></div>
+  <div class="features">
+    <div class="feature" data-reveal><div class="ico">&#9749;</div><h3>Great Coffee</h3></div>
+    <div class="feature" data-reveal><div class="ico">&#127865;</div><h3>Creative Beverages</h3></div>
+    <div class="feature" data-reveal><div class="ico">&#127839;</div><h3>Delicious Snacks</h3></div>
+    <div class="feature" data-reveal><div class="ico">&#127850;</div><h3>Sweet Treats</h3></div>
+    <div class="feature" data-reveal><div class="ico">&#10084;</div><h3>Comfortable Hangout Atmosphere</h3></div>
+  </div>
+</div></section>
+<section class="cta"><div class="container"><h2>Come hang out with us</h2><a class="btn" href="{% url 'menu' %}">Explore Menu</a></div></section>
+{% endblock %}

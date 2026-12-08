@@ -1,0 +1,16 @@
+{% extends "dashboard/base.html" %}
+{% block dash %}
+<h1 style="font-size:2rem">Dashboard</h1>
+<div class="stat-grid">
+  {% for label, value in stats %}<div class="stat"><span class="muted">{{ label }}</span><strong>{{ value }}</strong></div>{% endfor %}
+</div>
+<p><strong>Today's Special:</strong> {% if special %}{{ special.name }} <a class="link" href="{% url 'product_edit' special.pk %}">edit</a>{% else %}none set. Use "Make Special" on a product.{% endif %}</p>
+<h3>Recent orders</h3>
+<div class="table-wrap"><table class="table">
+  <thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for o in recent %}<tr><td>{{ o.number }}</td><td>{{ o.customer_name }}<br><small>{{ o.phone }}</small></td><td>{{ o.items.all|length }}</td><td>₹{{ o.total|floatformat:"-2" }}</td><td><span class="status {{ o.status }}">{{ o.get_status_display }}</span></td><td><a class="link" href="{% url 'dashboard_order_detail' o.pk %}">Open</a></td></tr>
+  {% empty %}<tr><td colspan="6" class="muted">No orders yet.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

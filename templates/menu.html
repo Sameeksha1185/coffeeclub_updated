@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Menu - Coffee Club{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><h1>Our Menu</h1><p>Coffee, shakes, mocktails, snacks and desserts.</p></div></section>
+<section class="page-body"><div class="container">
+  <div class="toolbar">
+    <form method="get" action="{% url 'menu' %}">
+      {% if active_category %}<input type="hidden" name="category" value="{{ active_category }}">{% endif %}
+      <input type="text" name="q" value="{{ q }}" placeholder="Search the menu..." aria-label="Search">
+      <select name="sort" aria-label="Sort by" onchange="this.form.submit()">
+        <option value="">Sort: Featured</option>
+        <option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+        <option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+        <option value="name" {% if sort == 'name' %}selected{% endif %}>Name A-Z</option>
+      </select>
+      <button class="btn btn-sm" type="submit">Search</button>
+    </form>
+  </div>
+  <div class="chips">
+    <a class="chip {% if not active_category %}active{% endif %}" href="{% url 'menu' %}{% if q %}?q={{ q|urlencode }}{% endif %}">All</a>
+    {% for c in nav_categories %}
+    <a class="chip {% if active_category == c.slug %}active{% endif %}" href="{% url 'menu' %}?category={{ c.slug }}{% if q %}&q={{ q|urlencode }}{% endif %}">{{ c.name }}</a>
+    {% endfor %}
+  </div>
+  <p class="muted">{{ total }} item{{ total|pluralize }} found{% if q %} for "{{ q }}"{% endif %}</p>
+  <div class="grid">
+    {% for p in page_obj %}{% include "partials/_product_card.html" %}
+    {% empty %}{% include "partials/_empty.html" with title="No matching items" text="We couldn't find anything for that search. Try a different word or clear the filters." link_url="/menu/" link_label="Clear filters" %}{% endfor %}
+  </div>
+  {% include "partials/_pagination.html" %}
+</div></section>
+{% endblock %}

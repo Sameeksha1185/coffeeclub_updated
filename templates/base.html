@@ -1,0 +1,140 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf" content="{{ csrf_token }}">
+  <title>{% block title %}Coffee Club - Good Food. Great Mood. Endless Hangouts.{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/theme2.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+{% with current=request.resolver_match.url_name %}
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="{% url 'home' %}"><span class="brand-mark">CC</span> Coffee Club</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="{% url 'home' %}" class="{% if current == 'home' %}active{% endif %}">Home</a></li>
+      <li class="has-dropdown">
+        <button class="nav-btn" type="button" aria-haspopup="true">Menu &#9662;</button>
+        <div class="dropdown">
+          <a href="{% url 'menu' %}">Full Menu</a>
+          {% for c in nav_categories %}<a href="{% url 'menu' %}?category={{ c.slug }}">{{ c.name }}</a>{% endfor %}
+        </div>
+      </li>
+      <li><a href="{% url 'about' %}" class="{% if current == 'about' %}active{% endif %}">About Us</a></li>
+      <li><a href="{% url 'specials' %}" class="{% if current == 'specials' %}active{% endif %}">Specials</a></li>
+      <li><a href="{% url 'contact' %}" class="{% if current == 'contact' %}active{% endif %}">Contact</a></li>
+      {% if user.is_authenticated %}
+      <li class="has-dropdown">
+        <button class="nav-btn" type="button">
+          {% if user.profile.image %}<img class="avatar" src="{{ user.profile.image.url }}" alt="">{% else %}<span class="avatar">{{ user.first_name|default:user.username|slice:":1"|upper }}</span>{% endif %}
+          {{ user.first_name|default:user.username }}{% if user.is_staff %} <span class="role-pill">Worker</span>{% endif %} &#9662;
+        </button>
+        <div class="dropdown">
+          {% if user.is_staff %}
+          <a href="{% url 'dashboard' %}">Staff Dashboard</a>
+          <a href="{% url 'dashboard_products' %}">Edit Menu</a>
+          <a href="{% url 'dashboard_orders' %}">Manage Orders</a>
+          {% else %}
+          <a href="{% url 'profile' %}">My Profile</a>
+          <a href="{% url 'orders' %}">My Orders</a>
+          {% endif %}
+          <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="dd-btn" type="submit">Log out</button></form>
+        </div>
+      </li>
+      {% else %}
+      <li class="has-dropdown">
+        <button class="nav-btn" type="button" aria-haspopup="true">Login &#9662;</button>
+        <div class="dropdown">
+          <a href="{% url 'login' %}">&#9749; Customer Login</a>
+          <a href="{% url 'staff_login' %}">&#128188; Worker Login</a>
+        </div>
+      </li>
+      <li><a href="{% url 'register' %}" class="btn btn-sm" style="color:var(--espresso)">Register</a></li>
+      {% endif %}
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn" type="button" data-search-toggle aria-label="Search the menu">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </button>
+      {% if not user.is_staff %}
+      <a class="icon-btn" href="{% url 'cart' %}" aria-label="Shopping cart">
+        <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 002 1.6h7.8a2 2 0 002-1.5L21 8H6"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="17" cy="20.5" r="1.2"/></svg>
+        <span class="cart-badge" data-cart-count {% if not cart_count %}style="display:none"{% endif %}>{{ cart_count }}</span>
+      </a>
+      {% endif %}
+      <button class="icon-btn nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="search-bar"><div class="container">
+    <form action="{% url 'menu' %}" method="get" role="search">
+      <input type="text" name="q" placeholder="Search coffee, shakes, burgers..." aria-label="Search the menu">
+      <button class="btn btn-sm" type="submit">Search</button>
+    </form>
+  </div></div>
+</header>
+{% endwith %}
+
+<div id="toasts" aria-live="polite">
+  {% for m in messages %}<div class="toast {{ m.tags }}">{{ m }}</div>{% endfor %}
+</div>
+
+<main>{% block content %}{% endblock %}</main>
+
+{% block footer %}
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="{% url 'home' %}"><span class="brand-mark">CC</span> Coffee Club</a>
+        <p style="margin-top:14px">Good Food. Great Mood. Endless Hangouts. A modern café for coffee, shakes, snacks, desserts and good company.</p>
+        {% if CAFE.instagram or CAFE.facebook or CAFE.twitter %}
+        <p>
+          {% if CAFE.instagram %}<a href="{{ CAFE.instagram }}" rel="noopener" target="_blank">Instagram</a>{% endif %}
+          {% if CAFE.facebook %} &middot; <a href="{{ CAFE.facebook }}" rel="noopener" target="_blank">Facebook</a>{% endif %}
+          {% if CAFE.twitter %} &middot; <a href="{{ CAFE.twitter }}" rel="noopener" target="_blank">X / Twitter</a>{% endif %}
+        </p>{% endif %}
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="{% url 'home' %}">Home</a></li><li><a href="{% url 'menu' %}">Menu</a></li>
+          <li><a href="{% url 'specials' %}">Specials</a></li><li><a href="{% url 'about' %}">About Us</a></li>
+          <li><a href="{% url 'contact' %}">Contact</a></li><li><a href="{% url 'cart' %}">Cart</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Menu</h4>
+        <ul>{% for c in nav_categories|slice:":6" %}<li><a href="{% url 'menu' %}?category={{ c.slug }}">{{ c.name }}</a></li>{% endfor %}</ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          {% if CAFE.address %}<li>{{ CAFE.address }}</li>{% endif %}
+          {% if CAFE.phone %}<li>{{ CAFE.phone }}</li>{% endif %}
+          {% if CAFE.email %}<li>{{ CAFE.email }}</li>{% endif %}
+          {% if CAFE.hours %}<li>{{ CAFE.hours }}</li>{% endif %}
+          {% if not CAFE.address and not CAFE.phone and not CAFE.email %}<li><a href="{% url 'contact' %}">Send us a message</a></li>{% endif %}
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; {% now "Y" %} Coffee Club. All rights reserved.</div>
+  </div>
+</footer>
+{% endblock %}
+
+<script>
+  const CART_URLS = {add: "{% url 'cart_add' %}", update: "{% url 'cart_update' %}", remove: "{% url 'cart_remove' %}"};
+</script>
+<script src="{% static 'js/main.js' %}"></script>
+<script src="{% static 'js/validate.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

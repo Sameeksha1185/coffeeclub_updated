@@ -1,0 +1,4 @@
+<div class="grid">
+  {% for p in products %}{% include "partials/_product_card.html" %}
+  {% empty %}{% include "partials/_empty.html" with title="No items found" text="Try another mood or browse the full menu." link_url="/menu/" link_label="Browse menu" %}{% endfor %}
+</div>

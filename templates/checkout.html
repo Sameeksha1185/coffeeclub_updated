@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Checkout - Coffee Club{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><h1>Checkout</h1></div></section>
+<section class="page-body"><div class="container cart-layout">
+  <form class="form-card wide" style="width:100%" method="post" data-validate novalidate>
+    {% csrf_token %}
+    <h3>Your details</h3>
+    {% if form.non_field_errors %}<p class="error">{{ form.non_field_errors }}</p>{% endif %}
+    {% for field in form %}{% include "partials/_field.html" %}{% endfor %}
+    <p class="muted" style="font-size:.9rem">Payment is collected at the café when you pick up your order. Online payment is not enabled.</p>
+    <button class="btn btn-block" type="submit">Place Order</button>
+  </form>
+  <aside class="summary-box">
+    <h3>Order Summary</h3>
+    {% for l in lines %}<div class="summary-row"><span>{{ l.quantity }} &times; {{ l.product.name }}</span><span>₹{{ l.total|floatformat:"-2" }}</span></div>{% endfor %}
+    <div class="summary-row"><span>Subtotal</span><span>₹{{ subtotal|floatformat:"-2" }}</span></div>
+    <div class="summary-row total"><span>Total</span><span>₹{{ subtotal|floatformat:"-2" }}</span></div>
+    <a class="link" href="{% url 'cart' %}">&larr; Edit cart</a>
+  </aside>
+</div></section>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block footer %}{% endblock %}
+{% block title %}Staff Dashboard - Coffee Club{% endblock %}
+{% block content %}
+{% with current=request.resolver_match.url_name %}
+<div class="dash">
+  <aside class="dash-side">
+    <a href="{% url 'dashboard' %}" class="{% if current == 'dashboard' %}active{% endif %}">Overview</a>
+    <a href="{% url 'dashboard_products' %}" class="{% if current == 'dashboard_products' or current == 'product_create' or current == 'product_edit' %}active{% endif %}">Menu items</a>
+    <a href="{% url 'dashboard_photos' %}" class="{% if current == 'dashboard_photos' %}active{% endif %}">Menu photos</a>
+    <a href="{% url 'dashboard_orders' %}" class="{% if current == 'dashboard_orders' or current == 'dashboard_order_detail' %}active{% endif %}">Orders</a>
+    <a href="{% url 'admin:index' %}">Django admin</a>
+    <a href="{% url 'home' %}">View site</a>
+  </aside>
+  <div class="dash-main">{% block dash %}{% endblock %}</div>
+</div>
+{% endwith %}
+{% endblock %}

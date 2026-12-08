@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Worker Sign-up - Coffee Club{% endblock %}
+{% block content %}
+<section class="auth-wrap staff-auth"><div class="container">
+  <div class="auth-tabs"><a href="{% url 'register' %}">&#9749; Customer</a><a class="active" href="{% url 'staff_register' %}">&#128188; Worker</a></div>
+  <form class="form-card staff-card" method="post" data-validate novalidate>
+    {% csrf_token %}
+    <h2 style="text-align:center">Worker Sign-up</h2>
+    <p class="muted" style="text-align:center">Create your employee account. You need the access code from the café owner.</p>
+    {% for field in form %}{% include "partials/_field.html" %}{% endfor %}
+    <button class="btn btn-block" type="submit">Create worker account</button>
+    <p style="text-align:center;margin-top:18px">Already registered? <a class="link" href="{% url 'staff_login' %}">Worker Login</a></p>
+  </form>
+</div></section>
+{% endblock %}

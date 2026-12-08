@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Worker Login - Coffee Club{% endblock %}
+{% block content %}
+<section class="auth-wrap staff-auth"><div class="container">
+  <div class="auth-tabs"><a href="{% url 'login' %}">&#9749; Customer</a><a class="active" href="{% url 'staff_login' %}">&#128188; Worker</a></div>
+  <form class="form-card staff-card" method="post" data-validate novalidate>
+    {% csrf_token %}
+    <h2 style="text-align:center">Worker Portal</h2>
+    <p class="muted" style="text-align:center">Employees only: sign in with your Employee ID to edit the menu and manage orders.</p>
+    {% if form.non_field_errors %}{% for e in form.non_field_errors %}<p class="error">{{ e }}</p>{% endfor %}{% endif %}
+    {% for field in form %}{% include "partials/_field.html" %}{% endfor %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn btn-block" type="submit">Log in as worker</button>
+    <p style="text-align:center;margin-top:18px">New employee? <a class="link" href="{% url 'staff_register' %}">Worker sign-up</a></p>
+    <p class="muted" style="text-align:center;font-size:.85rem">Want to order? <a class="link" href="{% url 'login' %}">Go to Customer Login</a></p>
+  </form>
+</div></section>
+{% endblock %}

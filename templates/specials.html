@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Signature Specials - Coffee Club{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="eyebrow" style="color:var(--gold)">Only at Coffee Club</span><h1>Signature Specials</h1><p>Created by us. Loved by you.</p></div></section>
+<section class="page-body"><div class="container">
+  <div class="grid">
+    {% for p in products %}{% include "partials/_product_card.html" %}
+    {% empty %}{% include "partials/_empty.html" with title="Specials coming soon" text="Our signature creations will appear here." %}{% endfor %}
+  </div>
+</div></section>
+{% endblock %}

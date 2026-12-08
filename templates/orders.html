@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}My Orders - Coffee Club{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><h1>Order History</h1></div></section>
+<section class="page-body"><div class="container" style="max-width:820px">
+  {% for o in page_obj %}
+  <div class="order-card">
+    <header><div><strong>{{ o.number }}</strong><br><small class="muted">{{ o.created_at|date:"d M Y, h:i A" }}</small></div>
+      <div><span class="status {{ o.status }}">{{ o.get_status_display }}</span></div></header>
+    {% for i in o.items.all %}<div class="summary-row"><span>{{ i.quantity }} &times; {{ i.name }}</span><span>₹{{ i.line_total|floatformat:"-2" }}</span></div>{% endfor %}
+    <div class="summary-row total"><span>Total</span><span>₹{{ o.total|floatformat:"-2" }}</span></div>
+    <form method="post" action="{% url 'reorder' o.pk %}" style="margin-top:12px">{% csrf_token %}<button class="btn btn-sm" type="submit">Reorder</button></form>
+  </div>
+  {% empty %}{% include "partials/_empty.html" with title="No orders yet" text="Your past orders will show up here so you can reorder in one tap." link_url="/menu/" link_label="Browse menu" %}{% endfor %}
+  {% include "partials/_pagination.html" %}
+</div></section>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "dashboard/base.html" %}
+{% block dash %}
+<h1 style="font-size:2rem">{{ title }}</h1>
+<form class="form-card wide" style="margin:0" method="post" enctype="multipart/form-data" novalidate>
+  {% csrf_token %}
+  {% if product and product.image %}<img src="{{ product.image.url }}" alt="" style="width:160px;border-radius:12px;margin-bottom:14px">{% endif %}
+  {% for field in form %}{% include "partials/_field.html" %}{% endfor %}
+  <button class="btn" type="submit">Save</button>
+  <a class="btn btn-outline dark" href="{% url 'dashboard_products' %}">Cancel</a>
+</form>
+{% endblock %}

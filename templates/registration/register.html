@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Register - Coffee Club{% endblock %}
+{% block content %}
+<section class="auth-wrap"><div class="container">
+  <div class="auth-tabs"><a class="active" href="{% url 'register' %}">&#9749; Customer</a><a href="{% url 'staff_register' %}">&#128188; Worker</a></div>
+  <form class="form-card" method="post" data-validate novalidate>
+    {% csrf_token %}
+    <h2 style="text-align:center">Join Coffee Club</h2>
+    <p class="muted" style="text-align:center">Customer sign-up: create an account to order, track orders and reorder in a tap.</p>
+    {% for field in form %}{% include "partials/_field.html" %}{% endfor %}
+    <button class="btn btn-block" type="submit">Create account</button>
+    <p style="text-align:center;margin-top:18px">Already a member? <a class="link" href="{% url 'login' %}">Log in</a></p>
+  </form>
+</div></section>
+{% endblock %}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coffee Club - Lab Experiment 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>COFFEE CLUB</h1><p>Good Food. Great Mood. Endless Hangouts.</p>
+    <nav><a href="#menu">Menu</a><a href="#about">About</a><a href="#join">Join the Club</a></nav></header>
+  <section id="about"><h2>About</h2><p>A modern café for coffee, shakes, snacks and desserts.</p></section>
+  <section id="menu"><h2>Menu Highlights</h2>
+    <table><tr><th>Item</th><th>Price</th></tr>
+      <tr><td>Cappuccino</td><td>₹119</td></tr><tr><td>Classic Cold Coffee</td><td>₹119</td></tr>
+      <tr><td>Oreo Overload</td><td>₹169</td></tr><tr><td>Peri Peri Fries</td><td>₹119</td></tr></table></section>
+  <section id="join"><h2>Join the Club</h2>
+    <form id="joinForm" novalidate>
+      <label>Name <input type="text" id="name"></label><span class="err" id="nameErr"></span>
+      <label>Email <input type="email" id="email"></label><span class="err" id="emailErr"></span>
+      <label>Phone <input type="text" id="phone" maxlength="10"></label><span class="err" id="phoneErr"></span>
+      <label>Password <input type="password" id="pwd"></label><span class="err" id="pwdErr"></span>
+      <button type="submit">Join</button><p id="ok" class="ok"></p>
+    </form></section>
+  <script src="validate.js"></script>
+</body>
+</html>

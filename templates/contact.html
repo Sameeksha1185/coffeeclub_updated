@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Contact - Coffee Club{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><h1>Contact Us</h1><p>We'd love to hear from you.</p></div></section>
+<section class="page-body"><div class="container contact-grid">
+  <div>
+    <h2>Get in touch</h2>
+    <ul class="info-list">
+      {% if CAFE.address %}<li><strong>Address</strong>{{ CAFE.address }}</li>{% endif %}
+      {% if CAFE.phone %}<li><strong>Phone</strong>{{ CAFE.phone }}</li>{% endif %}
+      {% if CAFE.email %}<li><strong>Email</strong>{{ CAFE.email }}</li>{% endif %}
+      {% if CAFE.hours %}<li><strong>Business hours</strong>{{ CAFE.hours }}</li>{% endif %}
+      {% if CAFE.instagram %}<li><strong>Instagram</strong><a class="link" href="{{ CAFE.instagram }}" target="_blank" rel="noopener">{{ CAFE.instagram }}</a></li>{% endif %}
+      {% if CAFE.facebook %}<li><strong>Facebook</strong><a class="link" href="{{ CAFE.facebook }}" target="_blank" rel="noopener">{{ CAFE.facebook }}</a></li>{% endif %}
+      {% if not CAFE.address and not CAFE.phone and not CAFE.email and not CAFE.hours %}
+      <li>Café contact details haven't been configured yet. Use the form and we'll get back to you.</li>
+      {% endif %}
+    </ul>
+  </div>
+  <form class="form-card" style="width:100%" method="post" data-validate novalidate>
+    {% csrf_token %}
+    <h3>Send us a message</h3>
+    {% for field in form %}{% include "partials/_field.html" %}{% endfor %}
+    <button class="btn btn-block" type="submit">Send message</button>
+  </form>
+</div></section>
+{% endblock %}

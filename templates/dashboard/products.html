@@ -1,0 +1,35 @@
+{% extends "dashboard/base.html" %}
+{% block dash %}
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+  <h1 style="font-size:2rem;margin:0">Menu items</h1>
+  <a class="btn" href="{% url 'product_create' %}">+ Add product</a>
+</div>
+<form class="toolbar" method="get">
+  <input type="text" name="q" value="{{ q }}" placeholder="Search products..." style="max-width:320px">
+  <select name="category" style="width:auto" onchange="this.form.submit()">
+    <option value="">All categories</option>
+    {% for c in nav_categories %}<option value="{{ c.slug }}" {% if c.slug == active_category %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+  </select>
+  <button class="btn btn-sm" type="submit">Filter</button>
+</form>
+<div class="table-wrap"><table class="table">
+  <thead><tr><th></th><th>Name</th><th>Category</th><th>Price</th><th>Flags</th><th>Status</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for p in page_obj %}
+  <tr>
+    <td><img src="{{ p.image_url }}" alt=""></td>
+    <td><strong>{{ p.name }}</strong></td><td>{{ p.category.name }}</td><td>₹{{ p.price|floatformat:"-2" }}</td>
+    <td>{% if p.is_bestseller %}<span class="badge">Best</span> {% endif %}{% if p.is_chefs_pick %}<span class="badge dark">Chef</span> {% endif %}{% if p.is_todays_special %}<span class="badge">Today</span>{% endif %}</td>
+    <td><span class="status {% if p.is_available %}completed{% else %}cancelled{% endif %}">{% if p.is_available %}Available{% else %}Unavailable{% endif %}</span></td>
+    <td><div class="row-actions">
+      <a class="btn btn-sm" href="{% url 'product_edit' p.pk %}">Edit</a>
+      <form method="post" action="{% url 'product_toggle' p.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn btn-sm btn-outline dark" type="submit">{% if p.is_available %}Mark unavailable{% else %}Mark available{% endif %}</button></form>
+      {% if not p.is_todays_special %}<form method="post" action="{% url 'product_special' p.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline dark" type="submit">Make Special</button></form>{% endif %}
+      <a class="btn btn-sm btn-danger" href="{% url 'product_delete' p.pk %}">Delete</a>
+    </div></td>
+  </tr>
+  {% empty %}<tr><td colspan="7" class="muted">No products match.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+{% include "partials/_pagination.html" %}
+{% endblock %}

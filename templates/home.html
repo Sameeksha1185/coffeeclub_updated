@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<section class="hero2">
+  <div class="container hero2-grid">
+    <div>
+      <span class="eyebrow">Good Food. Great Mood. Endless Hangouts.</span>
+      <h1>Your Favourite Place to <em>Pause, Sip</em> &amp; Repeat.</h1>
+      <p class="lead">From your first coffee to your last bite, make every hangout special.</p>
+      <div class="hero-actions">
+        <a class="btn" href="{% url 'menu' %}">Explore Menu</a>
+        <a class="btn btn-outline" href="{% url 'menu' %}">Order Now</a>
+      </div>
+      <div class="hero-tags"><span>Coffee</span><span>Shakes</span><span>Mocktails</span><span>Snacks</span><span>Desserts</span></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      {% for p in bestsellers|slice:":3" %}<img class="float f{{ forloop.counter }}" src="{{ p.image_url }}" alt="">{% empty %}<img class="float f1" src="{% static 'img/hero.jpg' %}" alt="">{% endfor %}
+      {% if todays_special %}<div class="hero-chip c1">Today's Special<small>{{ todays_special.name }}</small></div>{% endif %}
+    </div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  {% for c in categories %}<span>{{ c.name }}</span>{% endfor %}{% for c in categories %}<span>{{ c.name }}</span>{% endfor %}
+</div></div>
+
+<section class="section">
+  <div class="container split">
+    <div data-reveal>
+      <span class="eyebrow">Welcome to Coffee Club</span>
+      <h2>A café made for conversations, comfort and great taste.</h2>
+      <p>Whether it's a quick espresso before class, a study break with fries, or a long evening with friends, Coffee Club brings coffee culture, creative beverages, snacks and desserts together in one welcoming place.</p>
+      <a class="link" href="{% url 'about' %}">Read our story &rarr;</a>
+    </div>
+    <img data-reveal src="{% static 'img/about-1.jpg' %}" alt="Coffee Club illustration" loading="lazy">
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Browse</span><h2>Explore Our Categories</h2></div>
+    <div class="cat-circles">
+      {% for c in categories %}
+      <a class="cat-circle" data-reveal href="{% url 'menu' %}?category={{ c.slug }}"><img src="{{ c.cover_url }}" alt="" loading="lazy"><span>{{ c.name }}</span></a>
+      {% empty %}{% include "partials/_empty.html" with title="Menu coming soon" text="Run python manage.py seed_menu to load the menu." %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Customer Favourites</span><h2>Bestselling Products</h2></div>
+    {% include "partials/_product_grid.html" with products=bestsellers %}
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Only at Coffee Club</span><h2>Signature Specials</h2><p>Creations you won't find anywhere else.</p></div>
+    {% include "partials/_product_grid.html" with products=signature %}
+    <p style="text-align:center;margin-top:30px"><a class="btn btn-outline dark" href="{% url 'specials' %}">See all specials</a></p>
+  </div>
+</section>
+
+{% if todays_special %}
+<section class="section">
+  <div class="container">
+    <div class="special" data-reveal>
+      <img src="{{ todays_special.image_url }}" alt="{{ todays_special.name }}">
+      <div class="txt">
+        <span class="eyebrow" style="color:var(--gold)">Today's Special</span>
+        <h2>{{ todays_special.name }}</h2>
+        <p>{{ todays_special.description }}</p>
+        <p class="price">₹{{ todays_special.price|floatformat:"-2" }}</p>
+        {% if todays_special.is_available %}<button class="btn" type="button" data-add="{{ todays_special.pk }}">Add to Cart</button>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section alt">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Interactive</span><h2>What's Your Mood Today?</h2><p>Tell us how you feel and we'll pick the menu.</p></div>
+    <div class="moods">
+      {% for key, m in moods.items %}
+      <button class="mood" type="button" data-mood="{{ key }}" data-url="{% url 'mood_products' key %}"><strong>{{ m.label }}</strong>{{ m.hint }}</button>
+      {% endfor %}
+    </div>
+    <div id="mood-results"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Hot Right Now</span><h2>Trending Drinks</h2></div>
+    {% include "partials/_product_grid.html" with products=trending %}
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Bites</span><h2>Delicious Snacks</h2></div>
+    {% include "partials/_product_grid.html" with products=snacks %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Build Your Own</span><h2>Create Your Perfect Hangout Combo</h2><p>Choose one beverage, one snack and one dessert. Prices come straight from our menu.</p></div>
+    <div class="builder">
+      <div class="builder-panel">
+        <div class="pick"><label for="pick-beverage">1. Beverage</label><select id="pick-beverage"><option value="">Choose a beverage...</option></select></div>
+        <div class="pick"><label for="pick-snack">2. Snack</label><select id="pick-snack"><option value="">Choose a snack...</option></select></div>
+        <div class="pick"><label for="pick-dessert">3. Dessert</label><select id="pick-dessert"><option value="">Choose a dessert...</option></select></div>
+      </div>
+      <div class="summary">
+        <h3>Your Combo</h3>
+        <div id="combo-lines"></div>
+        <div class="summary-total"><span>Total</span><strong id="combo-total">₹0</strong></div>
+        <button class="btn btn-block" id="combo-add" type="button" disabled>Add Combo to Cart</button>
+      </div>
+    </div>
+    {{ builder|json_script:"builder-data" }}
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Combos</span><h2>Hangout Combos</h2><p>Made for sharing. Priced for hanging out.</p></div>
+    {% include "partials/_product_grid.html" with products=combos %}
+    <p style="text-align:center;margin-top:30px"><a class="btn btn-outline dark" href="{% url 'menu' %}?category=hangout-combos">All combos</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Why Us</span><h2>Why Choose Coffee Club?</h2></div>
+    <div class="features">
+      <div class="feature" data-reveal><div class="ico">1</div><h3>Great Coffee</h3><p>Espresso-based classics and creative cold coffees.</p></div>
+      <div class="feature" data-reveal><div class="ico">2</div><h3>Creative Beverages</h3><p>Mocktails, desi coolers and thick shakes.</p></div>
+      <div class="feature" data-reveal><div class="ico">3</div><h3>Delicious Snacks</h3><p>Fries, burgers, pizzas and sandwiches.</p></div>
+      <div class="feature" data-reveal><div class="ico">4</div><h3>Hangout Vibe</h3><p>A comfortable place to relax with friends.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow">Reviews</span><h2>Customer Reviews</h2></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+      {% for r in reviews %}
+      <div class="review" data-reveal>
+        <div class="stars">{% for i in "12345" %}{% if forloop.counter <= r.rating %}&#9733;{% else %}&#9734;{% endif %}{% endfor %}</div>
+        <p>{{ r.comment }}</p><strong>{{ r.user.first_name|default:r.user.username }}</strong>
+      </div>
+      {% empty %}{% include "partials/_empty.html" with title="No reviews yet" text="Be the first to share your Coffee Club experience." %}{% endfor %}
+    </div>
+    {% if review_form %}
+    <form class="form-card" style="margin-top:36px" method="post" action="{% url 'review_add' %}">
+      {% csrf_token %}<h3>Share your experience</h3>
+      <div class="field"><label for="id_rating">Rating (1-5)</label><select name="rating" id="id_rating" required>
+        <option value="">Choose...</option>{% for n in "54321" %}<option value="{{ n }}">{{ n }} star{{ n|pluralize }}</option>{% endfor %}</select></div>
+      {% include "partials/_field.html" with field=review_form.comment %}
+      <button class="btn btn-block" type="submit">Submit review</button>
+    </form>
+    {% else %}
+    <p style="text-align:center;margin-top:28px"><a class="link" href="{% url 'login' %}?next={% url 'home' %}">Log in to leave a review</a></p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <h2>Ready for your next hangout?</h2>
+    <p>Order your favourites online and we'll have them ready.</p>
+    <a class="btn" href="{% url 'menu' %}">Order Now</a>
+  </div>
+</section>
+{% endblock %}

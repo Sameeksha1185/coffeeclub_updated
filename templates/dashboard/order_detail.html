@@ -1,0 +1,17 @@
+{% extends "dashboard/base.html" %}
+{% block dash %}
+<h1 style="font-size:2rem">Order {{ order.number }} <span class="status {{ order.status }}">{{ order.get_status_display }}</span></h1>
+<div class="order-card">
+  <p><strong>{{ order.customer_name }}</strong> &middot; {{ order.phone }}{% if order.email %} &middot; {{ order.email }}{% endif %}<br>
+  <small class="muted">Placed {{ order.created_at|date:"d M Y, h:i A" }}</small></p>
+  {% if order.notes %}<p><strong>Instructions:</strong> {{ order.notes }}</p>{% endif %}
+  {% for i in order.items.all %}<div class="summary-row"><span>{{ i.quantity }} &times; {{ i.name }}</span><span>₹{{ i.line_total|floatformat:"-2" }}</span></div>{% endfor %}
+  <div class="summary-row total"><span>Total</span><span>₹{{ order.total|floatformat:"-2" }}</span></div>
+</div>
+<form method="post" class="order-card">{% csrf_token %}
+  <div class="field"><label for="status">Update status</label>
+    <select id="status" name="status">{% for value, label in statuses %}<option value="{{ value }}" {% if value == order.status %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+  <button class="btn" type="submit">Save status</button>
+  <a class="btn btn-outline dark" href="{% url 'dashboard_orders' %}">Back to orders</a>
+</form>
+{% endblock %}

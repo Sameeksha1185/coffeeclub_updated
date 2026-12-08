@@ -1,0 +1,11 @@
+{% extends "dashboard/base.html" %}
+{% block dash %}
+<div class="form-card" style="margin:0">
+  <h2>Delete {{ product.name }}?</h2>
+  <p>This removes the item from the menu. Past orders keep their item names and prices.</p>
+  <form method="post">{% csrf_token %}
+    <button class="btn btn-danger" type="submit">Yes, delete</button>
+    <a class="btn btn-outline dark" href="{% url 'dashboard_products' %}">Cancel</a>
+  </form>
+</div>
+{% endblock %}

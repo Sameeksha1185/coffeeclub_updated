@@ -1,0 +1,23 @@
+<article class="card{% if not p.is_available %} unavailable{% endif %}" data-reveal>
+  <div class="card-img">
+    <img src="{{ p.image_url }}" alt="{{ p.name }}" loading="lazy">
+    <div class="badges">
+      {% if p.is_bestseller %}<span class="badge">Bestseller</span>{% endif %}
+      {% if p.is_chefs_pick %}<span class="badge dark">Chef's Pick</span>{% endif %}
+      {% if p.is_todays_special %}<span class="badge">Today's Special</span>{% endif %}
+    </div>
+  </div>
+  <div class="card-body">
+    <p class="cat">{{ p.category.name }}</p>
+    <h3>{% if p.is_vegetarian %}<span class="veg" title="Vegetarian" aria-label="Vegetarian"></span>{% endif %}{{ p.name }}</h3>
+    <p class="desc">{{ p.description }}</p>
+    <div class="card-foot">
+      <span class="price">₹{{ p.price|floatformat:"-2" }}</span>
+      {% if p.is_available %}
+        <button class="btn btn-sm" type="button" data-add="{{ p.pk }}">Add to Cart</button>
+      {% else %}
+        <span class="soldout">Currently unavailable</span>
+      {% endif %}
+    </div>
+  </div>
+</article>

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Order Confirmed - Coffee Club{% endblock %}
+{% block content %}
+<section class="page-body"><div class="container" style="max-width:720px">
+  <div class="form-card wide" style="text-align:center">
+    <div class="feature" style="border:0;padding:0"><div class="ico">&#10003;</div></div>
+    <h1 style="font-size:2rem">Thank you, {{ order.customer_name }}!</h1>
+    <p>Your order <strong>{{ order.number }}</strong> has been placed. Status: <span class="status {{ order.status }}">{{ order.get_status_display }}</span></p>
+    <div style="text-align:left;margin:24px 0">
+      {% for i in order.items.all %}<div class="summary-row"><span>{{ i.quantity }} &times; {{ i.name }}</span><span>₹{{ i.line_total|floatformat:"-2" }}</span></div>{% endfor %}
+      <div class="summary-row total"><span>Total</span><span>₹{{ order.total|floatformat:"-2" }}</span></div>
+      {% if order.notes %}<p class="muted"><strong>Instructions:</strong> {{ order.notes }}</p>{% endif %}
+    </div>
+    <a class="btn" href="{% url 'menu' %}">Order more</a>
+    {% if user.is_authenticated %}<a class="btn btn-outline dark" href="{% url 'orders' %}">My orders</a>{% endif %}
+  </div>
+</div></section>
+{% endblock %}

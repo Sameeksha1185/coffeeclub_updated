@@ -1,0 +1,26 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Menu photos - Coffee Club{% endblock %}
+{% block dash %}
+<h1 style="font-size:2rem;margin:0 0 8px">Menu photos</h1>
+<p class="muted">Upload many real photos at once. Name each file after its menu item (see the table), for example <code>cafe-latte.jpg</code>. JPG, PNG or WebP, up to 5 MB each.</p>
+<form class="form-card wide photo-form" method="post" enctype="multipart/form-data" style="margin:0 0 24px;width:100%">
+  {% csrf_token %}
+  <input class="form-control" type="file" name="photos" accept="image/jpeg,image/png,image/webp" multiple required>
+  <button class="btn" type="submit" style="margin-top:14px">Upload photos</button>
+</form>
+{% if report %}
+<div class="photo-report">
+  {% if report.saved %}<p><strong>Updated:</strong> {{ report.saved|join:", " }}</p>{% endif %}
+  {% if report.unmatched %}<p class="error"><strong>No menu item matches these file names:</strong> {{ report.unmatched|join:", " }}</p>{% endif %}
+  {% if report.invalid %}<p class="error"><strong>Skipped:</strong> {{ report.invalid|join:", " }}</p>{% endif %}
+</div>
+{% endif %}
+<div class="table-wrap"><table class="table">
+  <thead><tr><th>Photo</th><th>Menu item</th><th>Category</th><th>File name to use</th></tr></thead>
+  <tbody>
+  {% for p in products %}
+  <tr><td><img src="{{ p.image_url }}" alt=""></td><td><strong>{{ p.name }}</strong></td><td>{{ p.category.name }}</td><td><code>{{ p.slug }}.jpg</code></td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

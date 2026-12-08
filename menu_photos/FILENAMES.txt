@@ -1,0 +1,131 @@
+Put your own photos here using these exact file names (.jpg .png .webp), then run:
+  python manage.py seed_menu --refresh-images
+
+## Artisan Hot Coffee
+classic-espresso.jpg   <-  Classic Espresso
+cafe-americano.jpg   <-  Café Americano
+classic-cappuccino.jpg   <-  Classic Cappuccino
+cafe-latte.jpg   <-  Café Latte
+cafe-mocha.jpg   <-  Café Mocha
+roasted-hazelnut-latte.jpg   <-  Roasted Hazelnut Latte
+caramel-macchiato.jpg   <-  Caramel Macchiato
+signature-hot-chocolate.jpg   <-  Signature Hot Chocolate
+
+## Chilled Coffee
+classic-iced-coffee.jpg   <-  Classic Iced Coffee
+iced-americano.jpg   <-  Iced Americano
+vanilla-bean-iced-latte.jpg   <-  Vanilla Bean Iced Latte
+caramel-coffee-frappe.jpg   <-  Caramel Coffee Frappé
+mocha-coffee-frappe.jpg   <-  Mocha Coffee Frappé
+oreo-cookie-cold-coffee.jpg   <-  Oreo Cookie Cold Coffee
+fudge-brownie-cold-coffee.jpg   <-  Fudge Brownie Cold Coffee
+spanish-iced-latte.jpg   <-  Spanish Iced Latte
+
+## Handcrafted Milkshakes
+classic-chocolate-milkshake.jpg   <-  Classic Chocolate Milkshake
+strawberry-cream-milkshake.jpg   <-  Strawberry Cream Milkshake
+vanilla-bean-milkshake.jpg   <-  Vanilla Bean Milkshake
+oreo-overload-milkshake.jpg   <-  Oreo Overload Milkshake
+kitkat-crunch-milkshake.jpg   <-  KitKat Crunch Milkshake
+fudge-brownie-blast-milkshake.jpg   <-  Fudge Brownie Blast Milkshake
+nutella-hazelnut-milkshake.jpg   <-  Nutella Hazelnut Milkshake
+biscoff-caramel-milkshake.jpg   <-  Biscoff Caramel Milkshake
+
+## Sparkling Mocktails & Sodas
+fresh-lime-soda.jpg   <-  Fresh Lime Soda
+blue-lagoon-mocktail.jpg   <-  Blue Lagoon Mocktail
+green-apple-sparkler.jpg   <-  Green Apple Sparkler
+strawberry-fizz-soda.jpg   <-  Strawberry Fizz Soda
+watermelon-mint-cooler.jpg   <-  Watermelon Mint Cooler
+peach-sparkler.jpg   <-  Peach Sparkler
+passion-fruit-cooler.jpg   <-  Passion Fruit Cooler
+rainbow-fruit-sparkler.jpg   <-  Rainbow Fruit Sparkler
+
+## Desi Coolers & Masala Sodas
+kala-khatta-soda.jpg   <-  Kala Khatta Soda
+tamarind-masala-cooler.jpg   <-  Tamarind Masala Cooler
+raw-mango-aam-panna.jpg   <-  Raw Mango Aam Panna
+jaljeera-sparkling-soda.jpg   <-  Jaljeera Sparkling Soda
+nimbu-pudina-shikanji.jpg   <-  Nimbu Pudina Shikanji
+guava-chilli-cooler.jpg   <-  Guava Chilli Cooler
+masala-orange-soda.jpg   <-  Masala Orange Soda
+kokum-sweet-sour-cooler.jpg   <-  Kokum Sweet & Sour Cooler
+
+## Fries & Small Plates
+classic-sea-salt-fries.jpg   <-  Classic Sea Salt Fries
+peri-peri-fries.jpg   <-  Peri Peri Fries
+loaded-cheese-fries.jpg   <-  Loaded Cheese Fries
+loaded-mexican-nachos.jpg   <-  Loaded Mexican Nachos
+jalapeno-cheese-poppers.jpg   <-  Jalapeño Cheese Poppers
+crispy-onion-rings.jpg   <-  Crispy Onion Rings
+chilli-garlic-potato-bites.jpg   <-  Chilli Garlic Potato Bites
+tandoori-paneer-nuggets.jpg   <-  Tandoori Paneer Nuggets
+
+## Grilled Sandwiches & Wraps
+garden-veg-grilled-sandwich.jpg   <-  Garden Veg Grilled Sandwich
+bombay-masala-sandwich.jpg   <-  Bombay Masala Sandwich
+cheese-corn-sandwich.jpg   <-  Cheese & Corn Sandwich
+paneer-tikka-sandwich.jpg   <-  Paneer Tikka Sandwich
+classic-veg-club-sandwich.jpg   <-  Classic Veg Club Sandwich
+spicy-paneer-wrap.jpg   <-  Spicy Paneer Wrap
+mexican-veg-wrap.jpg   <-  Mexican Veg Wrap
+cheese-chilli-toast.jpg   <-  Cheese Chilli Toast
+
+## Pizzas & Garlic Breads
+classic-margherita-pizza.jpg   <-  Classic Margherita Pizza
+farmhouse-pizza.jpg   <-  Farmhouse Pizza
+peri-peri-veg-pizza.jpg   <-  Peri Peri Veg Pizza
+paneer-tikka-pizza.jpg   <-  Paneer Tikka Pizza
+mexican-fiesta-pizza.jpg   <-  Mexican Fiesta Pizza
+classic-garlic-bread.jpg   <-  Classic Garlic Bread
+cheese-garlic-bread.jpg   <-  Cheese Garlic Bread
+chilli-cheese-garlic-bread.jpg   <-  Chilli Cheese Garlic Bread
+
+## Gourmet Burgers
+classic-veg-burger.jpg   <-  Classic Veg Burger
+crispy-aloo-tikki-burger.jpg   <-  Crispy Aloo Tikki Burger
+cheese-burst-burger.jpg   <-  Cheese Burst Burger
+peri-peri-crunch-burger.jpg   <-  Peri Peri Crunch Burger
+mexican-salsa-burger.jpg   <-  Mexican Salsa Burger
+tandoori-paneer-burger.jpg   <-  Tandoori Paneer Burger
+double-cheese-burger.jpg   <-  Double Cheese Burger
+loaded-club-burger.jpg   <-  Loaded Club Burger
+
+## Desserts & Waffles
+fudge-chocolate-brownie.jpg   <-  Fudge Chocolate Brownie
+brownie-a-la-mode.jpg   <-  Brownie à la Mode
+chocolate-drizzle-waffle.jpg   <-  Chocolate Drizzle Waffle
+nutella-hazelnut-waffle.jpg   <-  Nutella Hazelnut Waffle
+oreo-crumble-waffle.jpg   <-  Oreo Crumble Waffle
+mini-pancake-bites.jpg   <-  Mini Pancake Bites
+molten-chocolate-lava-cake.jpg   <-  Molten Chocolate Lava Cake
+sizzling-brownie.jpg   <-  Sizzling Brownie
+
+## Teas & Iced Teas
+masala-chai.jpg   <-  Masala Chai
+fresh-ginger-tea.jpg   <-  Fresh Ginger Tea
+green-tea.jpg   <-  Green Tea
+lemon-iced-tea.jpg   <-  Lemon Iced Tea
+peach-iced-tea.jpg   <-  Peach Iced Tea
+strawberry-iced-tea.jpg   <-  Strawberry Iced Tea
+mint-iced-tea.jpg   <-  Mint Iced Tea
+honey-lemon-tea.jpg   <-  Honey Lemon Tea
+
+## Coffee Club Signatures
+club-signature-cold-coffee.jpg   <-  Club Signature Cold Coffee
+midnight-chocolate-milkshake.jpg   <-  Midnight Chocolate Milkshake
+spicy-guava-explosion.jpg   <-  Spicy Guava Explosion
+chatpata-imli-fizz.jpg   <-  Chatpata Imli Fizz
+biscoff-dream-frappe.jpg   <-  Biscoff Dream Frappe
+firecracker-peri-peri-fries.jpg   <-  Firecracker Peri Peri Fries
+brownie-sundae-bowl.jpg   <-  Brownie Sundae Bowl
+rainbow-layered-sparkler.jpg   <-  Rainbow Layered Sparkler
+
+## Hangout Combos
+study-break.jpg   <-  Study Break
+sweet-tooth.jpg   <-  Sweet Tooth
+bestie-combo.jpg   <-  Bestie Combo
+chilling-duo.jpg   <-  Chilling Duo
+movie-mood.jpg   <-  Movie Mood
+coffee-date.jpg   <-  Coffee Date
+club-party-box.jpg   <-  Club Party Box
